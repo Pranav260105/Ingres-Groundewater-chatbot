@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INGRES Groundwater ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                💧 <span>INGRES ChatBot</span>
+            </div>
+            
+            <div class="quick-stats">
+                <h3 style="margin-bottom: 20px; font-size: 16px; opacity: 0.9;">Live Statistics</h3>
+                
+                <div class="stat-card">
+                    <h4>Active Wells Monitored</h4>
+                    <div class="value">34,562</div>
+                    <div class="change">↑ 2.3% from last month</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>Average Water Level</h4>
+                    <div class="value">12.4 m</div>
+                    <div class="change">↓ 0.8m from last year</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>Critical Blocks</h4>
+                    <div class="value">156</div>
+                    <div class="change">Over-exploited areas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>Data Coverage</h4>
+                    <div class="value">28 States</div>
+                    <div class="change">736 Districts</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2>Groundwater Data Assistant</h2>
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                    <button class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+                    <button class="lang-btn" onclick="setLanguage('mr')">मराठी</button>
+                    <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>🙏 Welcome to INGRES Groundwater ChatBot!</p>
+                        <p style="margin-top: 10px;">I can help you access groundwater data across India. You can ask me about:</p>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Current groundwater levels in any district</li>
+                            <li>Historical trends and analysis</li>
+                            <li>Water quality parameters</li>
+                            <li>Seasonal variations and predictions</li>
+                        </ul>
+                        <div class="suggested-queries" id="suggestedQueries">
+                            <!-- Suggestions will be loaded by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="input-area">
+                <button class="voice-btn" onclick="startVoiceInput()">🎤</button>
+                <input type="text" class="input-field" id="userInput" placeholder="Ask about groundwater data..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="scriptjs.js"></script>
+</body>
+</html>
